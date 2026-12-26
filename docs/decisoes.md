@@ -46,3 +46,25 @@ Cada decisão com o motivo. Datas em dezembro de 2026.
 **Medianas prontas para cada filtro.** Mediana não se recombina: a mediana de dois grupos não sai das medianas de cada um. O banco calcula todas as combinações com `cube`.
 
 **Grãos calculados por grupo.** Cada partícula do site vale 100 internações. Elas são distribuídas a partir de contagens agregadas, não de registros individuais.
+
+## Site
+
+**Direção visual A, Sedimento (26/12, decisão do autor).** Foi escolhida entre três direções, guardadas em `docs/direcoes/`. O tempo vira camada: cada grão se deposita e as internações longas pesam mais.
+
+**Verde só para o que passa de 15 dias e para o que é clicável.** Os tons terrosos ficam com o resto. O par principal foi verificado para daltonismo. Os gráficos sempre trazem rótulo ou tabela, então a cor nunca é a única pista.
+
+**Bibliotecas do site, uma linha para cada:**
+- Next.js e React: geram HTML pronto, com os números já dentro, para hospedar sem servidor.
+- OGL: desenha os quase 9 mil grãos em WebGL com uma fração do peso do three.js, porque só precisamos de pontos.
+- Fontsource: hospeda as fontes junto do site, sem chamar servidores de terceiros.
+- Playwright, axe-core e Lighthouse: só no desenvolvimento, para conferir telas, acessibilidade e desempenho.
+
+**Sem biblioteca de gráfico, mapa ou animação.** As barras são HTML, o mapa é um SVG com uma projeção de poucas linhas e a rolagem usa a posição da própria página. Menos código para baixar e para explicar.
+
+**Rolagem define a cena.** Não há tempo escondido: parar de rolar para a animação, e voltar desfaz. Com `prefers-reduced-motion`, as cenas trocam sem movimento.
+
+**Versão leve.** Em aparelhos com pouca memória ou poucos núcleos, cada grão passa a valer 300 internações e a legenda muda junto. Sem WebGL, um canvas 2D desenha as mesmas cenas.
+
+**Eixo em raiz quadrada nas cenas de diagnóstico e UTI.** Quase tudo acontece nos primeiros dias; a escala abre espaço para eles, e o eixo mostra os valores.
+
+**Município sem percentual no mapa.** Quando a parte interna do fluxo é pequena ou foi oculta por proteção, a parcela não é calculada e o mapa mostra "oculta".

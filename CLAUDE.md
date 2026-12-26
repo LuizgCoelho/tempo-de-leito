@@ -21,4 +21,5 @@ Pipeline e site sobre o que se associa a internações longas no SUS do RJ (SIH/
 ## Mapa
 - `pipeline/`: Python (baixar, ler, carregar, conferir, exportar).
 - `transformacao/`: dbt (`staging` → `marts` → `respostas`).
-- `site/`: Next.js estático. `docs/`: decisões e explicação das consultas.
+- `site/`: Next.js estático (`lib/cenas.ts` posiciona os grãos, `lib/desenho.ts` desenha). Publicado por `.github/workflows/site.yml`.
+- `docs/`: decisões, direções visuais e explicação das consultas.
