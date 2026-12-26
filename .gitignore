@@ -1,6 +1,6 @@
 .env
 .venv/
-dados/
+/dados/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -14,4 +14,3 @@ node_modules/
 site/out/
 *.tsbuildinfo
 site/verificacao/capturas/
-*.tsbuildinfo
