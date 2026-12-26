@@ -17,7 +17,8 @@ def test_nenhum_grupo_pequeno_publicado():
     contagens = [c[3] for c in cubo["celulas"]]
     contagens += [f["n"] for f in mapa["fluxos"]]
     contagens += [m[c] for m in mapa["municipios"] for c in ("residentes", "recebidas") if m[c] is not None]
-    contagens += [i["n"] for parte in ("distribuicao", "diagnosticos", "idades", "deslocamento") for i in historia[parte]]
+    for parte in ("distribuicao", "diagnosticos", "idades", "deslocamento"):
+        contagens += [item["n"] for item in historia[parte]]
     assert min(contagens) >= MINIMO
 
 

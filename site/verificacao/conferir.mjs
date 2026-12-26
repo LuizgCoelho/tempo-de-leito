@@ -8,7 +8,8 @@ import { servir } from "./servidor.mjs";
 const pasta = new URL("./capturas/", import.meta.url).pathname.slice(process.platform === "win32" ? 1 : 0);
 mkdirSync(pasta, { recursive: true });
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const { url, fechar } = await servir(4180);
+// Com SITE=https://... confere a página publicada em vez do build local.
+const { url, fechar } = process.env.SITE ? { url: process.env.SITE, fechar() {} } : await servir(4180);
 const navegador = await chromium.launch(process.env.SEM_WEBGL ? { args: ["--disable-gpu", "--disable-software-rasterizer", "--disable-3d-apis"] } : {});
 const problemas = [];
 const anotar = (onde, texto) => problemas.push(`${onde}: ${texto}`);
