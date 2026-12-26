@@ -48,7 +48,7 @@ export function criarGraos(historia: Historia, passo: number): Grao[] {
 /** Retângulo do gráfico: à direita do texto no computador, acima dele no celular. */
 export const areaDoGrafico = ({ l, a, estreita }: Tela): Area =>
   estreita
-    ? { x: l * 0.06, y: a * 0.13, l: l * 0.88, a: a * 0.4 }
+    ? { x: l * 0.06, y: a * 0.13, l: l * 0.88, a: a * (a < 720 ? 0.34 : 0.4) }
     : { x: l * 0.42, y: a * 0.17, l: l * 0.5, a: a * 0.64 };
 
 /** Escala de raiz quadrada: abre espaço para os primeiros dias, onde estão quase todos. */

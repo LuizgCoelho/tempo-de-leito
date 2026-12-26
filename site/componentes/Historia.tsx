@@ -227,7 +227,7 @@ function Legendas({ cena, tela, historia, resumo, passo }: { cena: Cena; tela: T
             {curto(f.nome!)}<b>{f.mais15 === null ? "" : pct(f.mais15, tela.estreita ? 0 : 1)}</b>
           </span>
         ))}
-        <span className="nome-eixo" style={{ left: area.x, top: area.y + area.a + 54, width: area.l }}>{tela.estreita ? "Início da faixa de idade, em anos," : "Idade em anos"} e parcela que passa de 15 dias</span>
+        <span className="nome-eixo" style={{ left: area.x, top: area.y + area.a + 54, width: area.l }}>{tela.estreita ? "Início da faixa de idade" : "Idade em anos"} e parcela que passa de 15 dias</span>
       </>
     );
   }
