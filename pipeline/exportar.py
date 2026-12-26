@@ -10,7 +10,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from pipeline.config import PASTA_APOIO, PASTA_DBT, PASTA_JSON, RAIZ
-from pipeline.protecao import MINIMO, distribuir_graos, percentual_publicavel, suprimir
+from pipeline.protecao import MINIMO, TOTAL, distribuir_graos, percentual_publicavel, suprimir
 
 log = logging.getLogger(__name__)
 
@@ -86,6 +86,18 @@ def montar_resumo(conexao: psycopg.Connection) -> dict:
     }
 
 
+def _diagnosticos_publicaveis(linhas: list[dict]) -> list[dict]:
+    """Esconde grupos pequenos e os que permitiriam achá-los subtraindo do total do capítulo."""
+
+    def chave(d: dict) -> tuple:
+        return d["capitulo"], TOTAL if d["nivel"] == "capitulo" else (d["codigo"], d["nome"])
+
+    contagens = {chave(d): d["internacoes"] for d in linhas}
+    contagens[(TOTAL, TOTAL)] = sum(d["internacoes"] for d in linhas if d["nivel"] == "capitulo")
+    visiveis = suprimir(contagens)
+    return [d for d in linhas if chave(d) in visiveis]
+
+
 def montar_historia(conexao: psycopg.Connection) -> dict:
     distribuicao = consultar(conexao, "select * from marts.resposta_1_distribuicao order by dias")
     diagnosticos = consultar(conexao, "select * from marts.resposta_2_diagnostico order by dias_leito desc")
@@ -116,7 +128,7 @@ def montar_historia(conexao: psycopg.Connection) -> dict:
         ],
         "diagnosticos": [
             {"nivel": d["nivel"], "codigo": d["codigo"], "nome": d["nome"], "capitulo": d["capitulo"], **medidas(d)}
-            for d in _grandes(diagnosticos)
+            for d in _diagnosticos_publicaveis(diagnosticos)
         ],
         "idades": [
             {"id": i["faixa_etaria_id"], "nome": i["faixa_etaria"], "aPartirDe60": i["a_partir_de_60"], **medidas(i)}

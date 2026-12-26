@@ -24,12 +24,46 @@ def test_nenhum_grupo_pequeno_publicado():
 
 def test_percentual_nao_revela_grupo_pequeno():
     """Percentual vezes total daria a contagem de longas: ela também precisa respeitar o mínimo."""
-    for celula in _ler("cubo")["celulas"]:
-        n, mais15, mais30 = celula[3], celula[9], celula[10]
-        for pct in (mais15, mais30):
+    historia = _ler("historia")
+    medidas = [(c[3], c[9], c[10]) for c in _ler("cubo")["celulas"]]
+    for parte in ("diagnosticos", "idades", "deslocamento"):
+        medidas += [(i["n"], i["mais15"], i["mais30"]) for i in historia[parte]]
+    for n, *percentuais in medidas:
+        for pct in percentuais:
             if pct is not None:
                 # O percentual tem uma casa decimal, daí a folga do arredondamento.
-                assert (pct + 0.05) * n / 100 >= MINIMO, celula
+                assert (pct + 0.05) * n / 100 >= MINIMO, (n, pct)
+
+
+def _resto_seguro(resto: int) -> bool:
+    return resto == 0 or resto >= MINIMO
+
+
+def test_historia_nao_permite_subtracao():
+    historia, resumo = _ler("historia"), _ler("resumo")
+    total = resumo["geral"]["internacoes"]
+    capitulos = {d["nome"]: d["n"] for d in historia["diagnosticos"] if d["nivel"] == "capitulo"}
+    grupos = dict.fromkeys(capitulos, 0)
+    for d in historia["diagnosticos"]:
+        if d["nivel"] == "grupo":
+            grupos[d["capitulo"]] += d["n"]
+    restos = {nome: n - grupos[nome] for nome, n in capitulos.items()}
+    restos["todos os capítulos"] = total - sum(capitulos.values())
+    restos["idades"] = total - sum(i["n"] for i in historia["idades"] if i["id"] is not None)
+    restos["dias"] = total - sum(d["n"] for d in historia["distribuicao"])
+    restos["deslocamento"] = total - sum(d["n"] for d in historia["deslocamento"])
+    assert {nome: r for nome, r in restos.items() if not _resto_seguro(r)} == {}
+
+
+def test_mapa_nao_permite_subtracao():
+    mapa = _ler("mapa")
+    for lado, total in (("origem", "residentes"), ("destino", "recebidas")):
+        somas: dict[str, int] = {}
+        for f in mapa["fluxos"]:
+            somas[f[lado]] = somas.get(f[lado], 0) + f["n"]
+        for m in mapa["municipios"]:
+            if m[total] is not None:
+                assert _resto_seguro(m[total] - somas.get(m["codigo"], 0)), (m["nome"], lado)
 
 
 def test_filtros_do_cubo_nao_permitem_subtracao():
@@ -44,4 +78,4 @@ def test_filtros_do_cubo_nao_permitem_subtracao():
         for pai, soma in somas.items():
             if pai in celulas:
                 falta = celulas[pai] - soma
-                assert falta == 0 or falta >= MINIMO, (pai, falta)
+                assert _resto_seguro(falta), (pai, falta)
