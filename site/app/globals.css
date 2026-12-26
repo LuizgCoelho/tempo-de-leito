@@ -73,7 +73,7 @@ button:disabled { cursor: default; }
 .grao-longo { background: var(--longa); margin-left: .6rem; }
 .passo { position: relative; height: 155vh; height: 155svh; padding: 26vh 0 0 var(--margem); padding-top: 26svh; }
 .passo-abertura { margin-top: -100vh; margin-top: -100svh; padding-top: 12vh; padding-top: 12svh; }
-.texto { position: sticky; top: 26vh; top: 26svh; width: min(29vw, 27rem); display: grid; gap: 1.1rem; }
+.texto { position: sticky; top: 26vh; top: 26svh; width: min(29vw, 27rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .texto p { color: var(--suave); }
 .texto.abertura { top: 12vh; top: 12svh; width: min(62rem, 84vw); gap: 1.6rem; }
 .texto.abertura .lide { max-width: 33em; }
@@ -102,7 +102,8 @@ button:disabled { cursor: default; }
 
 .tabela summary { cursor: pointer; width: fit-content; color: var(--destaque); font-size: .95rem; padding: .35rem 0; text-decoration: underline; text-underline-offset: .2em; }
 .rolavel { max-height: 22rem; overflow: auto; background: var(--superficie); border-radius: 6px; margin-top: .5rem; max-width: 60rem; }
-.texto .rolavel { max-height: 30vh; }
+/* Na história, a tabela abre no lugar do gráfico. */
+.texto .rolavel { position: fixed; z-index: 5; left: 41vw; right: 5vw; top: 13vh; max-width: none; max-height: 74vh; margin: 0; box-shadow: 0 0 0 1px var(--linha); }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 th, td { padding: .45rem .9rem; text-align: right; font-weight: 400; border-bottom: 1px solid var(--linha); }
 th:first-child { text-align: left; }
@@ -174,7 +175,8 @@ figcaption { font-size: .92rem; color: var(--suave); margin-top: .8rem; }
 .painel-etapa { display: grid; gap: .9rem; align-content: start; min-width: 0; }
 .arquivo { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--suave); }
 pre { margin: 0; height: 25rem; overflow: auto; padding: 1.2rem; background: var(--superficie); border-radius: 8px; font: .85rem/1.6 ui-monospace, Consolas, monospace; }
-.testes { grid-column: 1 / -1; }
+.testes, .exemplo { grid-column: 1 / -1; min-width: 0; }
+pre.curto { height: auto; max-height: 16rem; margin-top: .5rem; }
 
 .metodo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
 .metodo dt { font-weight: 700; margin-bottom: .2rem; } .metodo dd { color: var(--suave); }
@@ -199,6 +201,7 @@ pre { margin: 0; height: 25rem; overflow: auto; padding: 1.2rem; background: var
   .texto { top: auto; bottom: 1rem; position: sticky; top: 66vh; top: 66svh; width: 100%; gap: .5rem; }
   .texto:not(.abertura) p { font-size: 1rem; line-height: 1.45; }
   .texto h2 { font-size: 1.45rem; }
+  .texto .rolavel { left: var(--margem); right: var(--margem); top: 4.8rem; max-height: 48vh; max-height: calc(60svh - 4.8rem); }
   .passo-abertura { padding-top: 12svh; }
   .texto.abertura { top: 12svh; width: 100%; gap: 1.1rem; }
   .texto.abertura .lide { font-size: 1.08rem; }

@@ -51,6 +51,10 @@ export function Caminho({ dados }: { dados: DadosPipeline }) {
         <pre tabIndex={0} aria-label={`Código de ${trecho.arquivo}`}><code>{trecho.codigo}</code></pre>
       </div>
       <p className="testes"><b>{dados.testes.aprovados} de {dados.testes.total}</b> testes do dbt aprovados na última execução: chaves únicas, nulos, relacionamentos, valores válidos e totais.</p>
+      <details className="tabela exemplo">
+        <summary>Ver um teste: nenhum registro se perde entre a carga e o fato</summary>
+        <pre className="curto" tabIndex={0} aria-label={`Código de ${dados.trechos.teste.arquivo}`}><code>{dados.trechos.teste.codigo}</code></pre>
+      </details>
     </div>
   );
 }

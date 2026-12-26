@@ -125,6 +125,13 @@ export function Historia({ historia, resumo, textos }: { historia: Dados; resumo
     };
   }, [historia, resumo]);
 
+  // A tabela cobre o gráfico da própria cena: ao mudar de cena, ela fecha.
+  useEffect(() => {
+    caixa.current!.querySelectorAll<HTMLElement>(".passo").forEach((passo, i) => {
+      if (i !== ativa) passo.querySelector("details[open]")?.removeAttribute("open");
+    });
+  }, [ativa]);
+
   return (
     <div className="historia" ref={caixa}>
       <div className="palco" aria-hidden="true">

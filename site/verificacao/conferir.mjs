@@ -26,6 +26,18 @@ async function visitar({ nome, largura, altura, tema, celular }) {
   if (!process.env.SEM_WEBGL && !(await p.evaluate(() => document.querySelector(".palco canvas").getContext("webgl2")))) anotar(nome, "a cena não está usando WebGL");
   await p.screenshot({ path: `${pasta}${nome}-0.png` });
   const passo = await p.evaluate(() => { const s = document.querySelectorAll(".passo"); return s[1].offsetTop - s[0].offsetTop; });
+  const rolarPara = (i) => p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), passo * i + 10);
+  await rolarPara(5);
+  await p.waitForTimeout(500);
+  const cena = p.locator(".passo").nth(5);
+  await cena.locator("summary").click();
+  const tabela = await cena.locator(".rolavel").boundingBox(), titulo = await cena.locator("h2").boundingBox();
+  const cobre = tabela.x < titulo.x + titulo.width && tabela.y < titulo.y + titulo.height && titulo.y < tabela.y + tabela.height;
+  if (tabela.y < 0 || tabela.y + tabela.height > altura || tabela.x + tabela.width > largura || cobre) anotar(nome, "a tabela da história sai da tela ou cobre o título");
+  await p.screenshot({ path: `${pasta}${nome}-tabela.png` });
+  await rolarPara(6);
+  await p.waitForTimeout(500);
+  if (await cena.locator("details").getAttribute("open") !== null) anotar(nome, "a tabela não fechou ao trocar de cena");
   for (let i = 1; i < 8; i++) {
     await p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), passo * i + 10);
     await p.waitForTimeout(650);
@@ -86,6 +98,7 @@ async function interagir() {
 
 const visitas = [
   { nome: "pc-escuro", largura: 1440, altura: 810, tema: "escuro" }, { nome: "pc-claro", largura: 1440, altura: 810, tema: "claro" },
+  { nome: "note-escuro", largura: 1366, altura: 768, tema: "escuro" }, { nome: "mini-claro", largura: 360, altura: 640, tema: "claro", celular: true },
   { nome: "cel-escuro", largura: 390, altura: 844, tema: "escuro", celular: true }, { nome: "cel-claro", largura: 390, altura: 844, tema: "claro", celular: true },
 ];
 await Promise.all([...visitas.map(visitar), interagir()].map((x) => x.catch((e) => anotar("falha", e.message))));

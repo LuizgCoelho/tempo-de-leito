@@ -119,7 +119,7 @@ export function Mapa() {
             <p>
               {atual.residentes !== null && <>{numero(atual.residentes)} internações de moradores. </>}
               {atual.fora !== null && <>{pct(atual.fora)} delas em outro município. </>}
-              {atual.recebidas !== null && <>Os hospitais daqui registraram {numero(atual.recebidas)}.</>}
+              {atual.recebidas !== null && <>Os hospitais daqui registraram {numero(atual.recebidas)} internações de moradores do estado.</>}
             </p>
           )}
           <ol>
