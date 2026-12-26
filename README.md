@@ -36,7 +36,7 @@ flowchart LR
 | Internações no fato, com as continuações mensais unidas | 919.137 |
 | Internações analisadas, sem o leito-dia | 892.082 |
 
-**Tecnologias:** Python 3.13, PostgreSQL (Supabase), dbt, pytest, GitHub Actions, Next.js com TypeScript e WebGL.
+**Tecnologias:** Python 3.13, PostgreSQL (preparado para o Supabase), dbt, pytest, GitHub Actions, Next.js com TypeScript e WebGL.
 
 As cinco perguntas estão em [`transformacao/models/respostas`](transformacao/models/respostas) e são explicadas em [`docs/consultas.md`](docs/consultas.md).
 

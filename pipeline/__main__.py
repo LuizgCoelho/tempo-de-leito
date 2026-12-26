@@ -20,6 +20,10 @@ log = logging.getLogger("pipeline")
 
 def rodar_dbt() -> None:
     """Roda modelos e testes do dbt. Se um teste falhar, o pipeline para aqui."""
+    # O dbt monta a tabela nova antes de apagar a antiga. Com as duas juntas, o banco
+    # encostaria nos 500 MB do plano grátis; o site lê JSON, então pode ficar sem o fato.
+    with config.conectar() as conexao:
+        conexao.execute("drop table if exists marts.fato_internacao cascade")
     comando = [sys.executable, "-m", "dbt.cli.main", "build", "--profiles-dir", "."]
     resultado = subprocess.run(comando, cwd=config.PASTA_DBT, env=os.environ | {"PYTHONUTF8": "1"}, check=False)
     if resultado.returncode:

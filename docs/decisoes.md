@@ -29,6 +29,10 @@ Cada decisão com o motivo. Datas em dezembro de 2026.
 - o projeto pausa após dias sem uso, por isso o site lê JSON e nunca o banco;
 - o GitHub Actions usa um PostgreSQL descartável, nunca o Supabase.
 
+**Situação da carga (26/12).** O projeto no Supabase está criado, mas ainda vazio: falta a senha do banco no `.env`. Os JSONs publicados foram gerados pelo mesmo código em um PostgreSQL local de testes.
+
+**O fato antigo é apagado antes de ser recriado.** O dbt mantém as duas versões por um instante, e o banco chegou a 498 MB em um teste local. Apagando antes, o pico cai e cabe na cota.
+
 **`pyreaddbc` para ler `.dbc`.** Em dezembro de 2026, `datasus-dbc` só tinha versão pronta para Windows até o Python 3.12; `pyreaddbc` tinha até o 3.13. Nenhuma das duas tinha para o 3.14, por isso o projeto usa Python 3.13.
 
 **Tudo em texto no `raw`.** Se uma data vier errada, a carga não quebra e o problema fica visível. A conversão é papel do `staging`.
@@ -42,6 +46,8 @@ Cada decisão com o motivo. Datas em dezembro de 2026.
 ## Publicação
 
 **Mínimo de 10 internações, com supressão complementar.** Esconder só a célula pequena não basta quando dá para descobri-la subtraindo do total. Nesses casos a menor célula visível também some.
+
+**A proteção é testada nos arquivos publicados (26/12).** A primeira versão dos JSONs deixava subtrair os grupos da CID do total de dois capítulos e chegar a restos de 8 e 7 internações. A exportação agora aplica a mesma supressão aos diagnósticos, e `tests/test_publicacao.py` refaz essas subtrações a cada envio.
 
 **Medianas prontas para cada filtro.** Mediana não se recombina: a mediana de dois grupos não sai das medianas de cada um. O banco calcula todas as combinações com `cube`.
 
