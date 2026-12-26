@@ -1,0 +1,14 @@
+# As credenciais vêm das variáveis DB_*, as mesmas do Python. Nada de senha aqui.
+tempo_de_leito:
+  target: principal
+  outputs:
+    principal:
+      type: postgres
+      host: "{{ env_var('DB_HOST') }}"
+      port: "{{ env_var('DB_PORT', '5432') | int }}"
+      user: "{{ env_var('DB_USER', 'postgres') }}"
+      password: "{{ env_var('DB_PASSWORD') }}"
+      dbname: "{{ env_var('DB_NAME', 'postgres') }}"
+      sslmode: "{{ env_var('DB_SSLMODE', 'require') }}"
+      schema: staging
+      threads: 4

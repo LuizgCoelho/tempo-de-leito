@@ -1,0 +1,47 @@
+version: 2
+models:
+  - name: fato_internacao
+    description: Uma linha por internação (N_AIH) processada em 2025 no RJ.
+    columns:
+      - name: numero_aih
+        data_tests: [unique, not_null]
+      - name: data_internacao
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_data'), field: data}}]
+      - name: data_saida
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_data'), field: data}}]
+      - name: diagnostico_codigo
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_diagnostico'), field: diagnostico_codigo}}]
+      - name: procedimento_codigo
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_procedimento'), field: procedimento_codigo}}]
+      - name: cnes
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_estabelecimento'), field: cnes}}]
+      - name: municipio_residencia
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_municipio'), field: municipio_codigo}}]
+      - name: municipio_internacao
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_municipio'), field: municipio_codigo}}]
+      - name: faixa_etaria_id
+        data_tests: [not_null, relationships: {arguments: {to: ref('dim_faixa_etaria'), field: faixa_etaria_id}}]
+      - name: sexo
+        data_tests: [accepted_values: {arguments: {values: [Masculino, Feminino]}}]
+      - name: carater
+        data_tests: [not_null]
+      - name: tipo_leito
+        data_tests: [not_null]
+      - name: desfecho
+        data_tests: [accepted_values: {arguments: {values: [Alta, Óbito, Permanência, Transferência, Encerramento administrativo]}}]
+      - name: permanencia_dias
+        data_tests: [not_null]
+  - name: dim_data
+    columns: [{name: data, data_tests: [unique, not_null]}]
+  - name: dim_diagnostico
+    columns:
+      - {name: diagnostico_codigo, data_tests: [unique, not_null]}
+      - {name: capitulo, data_tests: [not_null]}
+  - name: dim_procedimento
+    columns: [{name: procedimento_codigo, data_tests: [unique, not_null]}]
+  - name: dim_estabelecimento
+    columns: [{name: cnes, data_tests: [unique, not_null]}]
+  - name: dim_municipio
+    columns: [{name: municipio_codigo, data_tests: [unique, not_null]}]
+  - name: dim_faixa_etaria
+    columns: [{name: faixa_etaria_id, data_tests: [unique, not_null]}]

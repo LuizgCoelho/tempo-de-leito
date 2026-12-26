@@ -1,0 +1,11 @@
+faixa_etaria_id,nome,idade_minima,idade_maxima,a_partir_de_60
+1,Menos de 1 ano,0,0,false
+2,1 a 9 anos,1,9,false
+3,10 a 19 anos,10,19,false
+4,20 a 29 anos,20,29,false
+5,30 a 39 anos,30,39,false
+6,40 a 49 anos,40,49,false
+7,50 a 59 anos,50,59,false
+8,60 a 69 anos,60,69,true
+9,70 a 79 anos,70,79,true
+10,80 anos ou mais,80,150,true

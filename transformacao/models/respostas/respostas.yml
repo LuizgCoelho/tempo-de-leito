@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: internacao_analisada
+    columns: [{name: numero_aih, data_tests: [not_null]}]
+  - name: resposta_1_distribuicao
+    columns: [{name: dias, data_tests: [unique, not_null]}]
+  - name: resposta_4_longas
+    columns: [{name: corte_dias, data_tests: [unique, accepted_values: {arguments: {values: [15, 30], quote: false}}]}]
+  - name: resposta_5_deslocamento
+    columns: [{name: ordem, data_tests: [unique, not_null]}]

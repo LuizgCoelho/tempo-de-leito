@@ -1,0 +1,13 @@
+name: tempo_de_leito
+version: "1.0.0"
+profile: tempo_de_leito
+flags:
+  send_anonymous_usage_stats: false
+models:
+  tempo_de_leito:
+    staging: {+schema: staging, +materialized: view}
+    marts: {+schema: marts, +materialized: table}
+    respostas: {+schema: marts, +materialized: table}
+seeds:
+  tempo_de_leito:
+    +schema: staging
