@@ -1,0 +1,15 @@
+.env
+.venv/
+dados/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+transformacao/target/
+transformacao/logs/
+transformacao/dbt_packages/
+logs/
+node_modules/
+.next/
+site/out/
+*.tsbuildinfo
